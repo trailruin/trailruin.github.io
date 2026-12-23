@@ -1,7 +1,7 @@
-title: "railruin"
+title: "trailruin"
 description: "个人博客与日常记录"
 url: "https://trailruin.github.io"
-baseurl: "/railruin.github.io"
+baseurl: ""
 lang: "zh-CN"
 markdown: kramdown
 permalink: /:year/:month/:day/:title/

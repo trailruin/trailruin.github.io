@@ -1,8 +1,8 @@
-# railruin.github.io
+# trailruin.github.io
 
 个人博客，使用 GitHub Pages 和 Jekyll 构建。日常只需要把 Markdown 文章放进 `_posts/` 并推送到 `main`，GitHub Actions 会自动构建和发布。
 
-博客地址：[https://trailruin.github.io/railruin.github.io/](https://trailruin.github.io/railruin.github.io/)
+博客地址：[https://trailruin.github.io/](https://trailruin.github.io/)
 
 ## 发布文章
 
@@ -34,7 +34,7 @@ GitHub Pages 使用 Jekyll 构建。若已安装 Ruby 和 Bundler，可以在仓
 
 ```sh
 gem install jekyll bundler
-jekyll serve --baseurl /railruin.github.io
+jekyll serve
 ```
 
-然后访问 `http://localhost:4000/railruin.github.io/`。
+然后访问 `http://localhost:4000/`。
