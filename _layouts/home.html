@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<section class="intro">
+  <p class="eyebrow">PERSONAL BLOG</p>
+  <h1>{{ site.title | escape }}</h1>
+  <p class="intro-description">{{ site.description | escape }}</p>
+</section>
+
+<section aria-labelledby="posts-heading">
+  <h2 id="posts-heading" class="section-title">文章</h2>
+  {% if site.posts.size > 0 %}
+    <div class="post-list">
+      {% for post in site.posts %}
+        <article class="post-card">
+          <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+          {% if post.description %}
+            <p>{{ post.description | escape }}</p>
+          {% else %}
+            <p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 150 }}</p>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-state">还没有文章。把第一篇 Markdown 放进 <code>_posts/</code>，推送后它就会显示在这里。</p>
+  {% endif %}
+</section>

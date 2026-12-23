@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<article class="article">
+  <header class="article-header">
+    <a class="back-link" href="{{ '/' | relative_url }}">← 所有文章</a>
+    <h1>{{ page.title | escape }}</h1>
+    <time class="post-date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+    {% if page.tags.size > 0 %}
+      <ul class="tag-list" aria-label="标签">
+        {% for tag in page.tags %}
+          <li>{{ tag | escape }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </header>
+  <div class="article-content">
+    {{ content }}
+  </div>
+</article>

@@ -1,0 +1,19 @@
+title: "railruin"
+description: "个人博客与日常记录"
+url: "https://trailruin.github.io"
+baseurl: "/railruin.github.io"
+lang: "zh-CN"
+markdown: kramdown
+permalink: /:year/:month/:day/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
