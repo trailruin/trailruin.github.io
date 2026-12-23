@@ -2,7 +2,9 @@
 
 个人博客，使用 GitHub Pages 和 Jekyll 构建。日常只需要把 Markdown 文章放进 `_posts/` 并推送到 `main`，GitHub Actions 会自动构建和发布。
 
-博客地址：[https://trailruin.github.io/](https://trailruin.github.io/)
+## 博客地址
+
+**访问地址：<https://trailruin.github.io/>**
 
 ## 发布文章
 
