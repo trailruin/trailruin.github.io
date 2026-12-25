@@ -264,6 +264,17 @@ main {
   text-decoration: none;
 }
 
+.category-card.is-selected {
+  outline: 2px solid var(--category-accent);
+  outline-offset: 2px;
+}
+
+.category-card:focus-visible,
+.site-nav-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .category-card-index {
   display: grid;
   width: 30px;

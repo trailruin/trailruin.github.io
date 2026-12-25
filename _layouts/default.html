@@ -18,7 +18,7 @@
           {% else %}
             <a class="site-nav-link" href="{{ '/' | relative_url }}">首页</a>
           {% endif %}
-          {% if page.url == '/categories/' %}
+          {% if page.url contains '/categories' %}
             <a class="site-nav-link is-current" href="{{ '/categories/' | relative_url }}" aria-current="page">分类</a>
           {% else %}
             <a class="site-nav-link" href="{{ '/categories/' | relative_url }}">分类</a>
