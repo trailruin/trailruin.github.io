@@ -9,17 +9,28 @@ layout: default
 
 {% assign sorted_categories = site.categories | sort %}
 {% if sorted_categories.size > 0 %}
-  <nav class="category-toolbar" aria-label="按分类浏览">
-    <span class="toolbar-label">分类</span>
-    <div class="category-chips">
+  <section class="category-section" aria-labelledby="categories-heading">
+    <div class="category-section-heading">
+      <div>
+        <p class="eyebrow">EXPLORE BY TOPIC</p>
+        <h2 id="categories-heading" class="section-title">按主题探索</h2>
+        <p class="category-section-description">找到感兴趣的分类，继续阅读。</p>
+      </div>
+      <a class="category-view-all" href="{{ '/categories/' | relative_url }}">全部分类 <span aria-hidden="true">↗</span></a>
+    </div>
+    <nav class="category-grid" aria-label="文章分类">
       {% for category in sorted_categories %}
-        <a class="category-chip" href="{{ '/categories/' | relative_url }}#{{ category[0] | slugify: 'pretty' }}">
-          {{ category[0] | escape }}<span>{{ category[1].size }}</span>
+        <a class="category-card" href="{{ '/categories/' | relative_url }}#{{ category[0] | slugify: 'pretty' }}">
+          <span class="category-card-index">{{ forloop.index | prepend: '0' }}</span>
+          <span class="category-card-name">{{ category[0] | escape }}</span>
+          <span class="category-card-footer">
+            <span>{{ category[1].size }} 篇文章</span>
+            <span class="category-card-arrow" aria-hidden="true">↗</span>
+          </span>
         </a>
       {% endfor %}
-      <a class="category-all" href="{{ '/categories/' | relative_url }}">全部分类 <span aria-hidden="true">→</span></a>
-    </div>
-  </nav>
+    </nav>
+  </section>
 {% endif %}
 
 <section aria-labelledby="posts-heading">

@@ -11,10 +11,15 @@ permalink: /categories/
 
 {% assign sorted_categories = site.categories | sort %}
 {% if sorted_categories.size > 0 %}
-  <nav class="category-index" aria-label="文章分类">
+  <nav class="category-grid category-index" aria-label="文章分类">
     {% for category in sorted_categories %}
-      <a class="category-chip" href="#{{ category[0] | slugify: 'pretty' }}">
-        {{ category[0] | escape }}<span>{{ category[1].size }}</span>
+      <a class="category-card" href="#{{ category[0] | slugify: 'pretty' }}">
+        <span class="category-card-index">{{ forloop.index | prepend: '0' }}</span>
+        <span class="category-card-name">{{ category[0] | escape }}</span>
+        <span class="category-card-footer">
+          <span>{{ category[1].size }} 篇文章</span>
+          <span class="category-card-arrow" aria-hidden="true">↗</span>
+        </span>
       </a>
     {% endfor %}
   </nav>
