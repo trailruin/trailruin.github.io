@@ -7,18 +7,45 @@ layout: default
   <p class="intro-description">{{ site.description | escape }}</p>
 </section>
 
+{% assign sorted_categories = site.categories | sort %}
+{% if sorted_categories.size > 0 %}
+  <nav class="category-toolbar" aria-label="按分类浏览">
+    <span class="toolbar-label">分类</span>
+    <div class="category-chips">
+      {% for category in sorted_categories %}
+        <a class="category-chip" href="{{ '/categories/' | relative_url }}#{{ category[0] | slugify: 'pretty' }}">
+          {{ category[0] | escape }}<span>{{ category[1].size }}</span>
+        </a>
+      {% endfor %}
+      <a class="category-all" href="{{ '/categories/' | relative_url }}">全部分类 <span aria-hidden="true">→</span></a>
+    </div>
+  </nav>
+{% endif %}
+
 <section aria-labelledby="posts-heading">
-  <h2 id="posts-heading" class="section-title">文章</h2>
-  {% if site.posts.size > 0 %}
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">LATEST WRITING</p>
+      <h2 id="posts-heading" class="section-title">文章</h2>
+    </div>
+    <p class="result-count">{{ site.posts.size }} 篇</p>
+  </div>
+  {% assign posts = paginator.posts | default: site.posts %}
+  {% if posts.size > 0 %}
     <div class="post-list">
-      {% for post in site.posts %}
+      {% for post in posts %}
         <article class="post-card">
-          <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+          <div class="post-card-meta">
+            <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+            {% for category in post.categories %}
+              <a class="post-category" href="{{ '/categories/' | relative_url }}#{{ category | slugify: 'pretty' }}">{{ category | escape }}</a>
+            {% endfor %}
+          </div>
           <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
           {% if post.description %}
-            <p>{{ post.description | escape }}</p>
+            <p>{{ post.description | strip_html | normalize_whitespace | truncate: 180 | escape }}</p>
           {% else %}
-            <p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 150 }}</p>
+            <p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 180 | escape }}</p>
           {% endif %}
         </article>
       {% endfor %}
@@ -27,3 +54,32 @@ layout: default
     <p class="empty-state">还没有文章。把第一篇 Markdown 放进 <code>_posts/</code>，推送后它就会显示在这里。</p>
   {% endif %}
 </section>
+
+{% if paginator and paginator.total_pages > 1 %}
+  <nav class="pagination" aria-label="文章分页">
+    {% if paginator.previous_page %}
+      <a class="pagination-direction" href="{{ paginator.previous_page_path | relative_url }}" rel="prev">← 较新文章</a>
+    {% else %}
+      <span class="pagination-direction is-disabled">← 较新文章</span>
+    {% endif %}
+    <div class="pagination-pages">
+      {% for page_number in (1..paginator.total_pages) %}
+        {% if page_number == 1 %}
+          {% assign page_href = '/' | relative_url %}
+        {% else %}
+          {% assign page_href = site.paginate_path | replace: ':num', page_number | relative_url %}
+        {% endif %}
+        {% if page_number == paginator.page %}
+          <span class="page-number is-current" aria-current="page">{{ page_number }}</span>
+        {% else %}
+          <a class="page-number" href="{{ page_href }}" aria-label="第 {{ page_number }} 页">{{ page_number }}</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% if paginator.next_page %}
+      <a class="pagination-direction" href="{{ paginator.next_page_path | relative_url }}" rel="next">更早文章 →</a>
+    {% else %}
+      <span class="pagination-direction is-disabled">更早文章 →</span>
+    {% endif %}
+  </nav>
+{% endif %}
