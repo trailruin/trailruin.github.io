@@ -63,30 +63,44 @@ a:hover {
 
 .site-nav {
   display: flex;
-  gap: 24px;
-}
-
-.site-nav a {
-  color: var(--muted);
-}
-
-.site-nav a:hover,
-.category-view-all:hover {
-  color: var(--accent);
-}
-
-.site-nav .site-nav-featured {
-  padding: 6px 14px;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
   border-radius: 999px;
+  background: #f5f3f0;
+}
+
+.site-nav-link {
+  display: inline-flex;
+  min-width: 62px;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.site-nav-link:hover {
+  background: #fff;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-nav-link.is-current,
+.site-nav-link.is-current:hover {
   background: var(--text);
   color: #fff;
-  font-weight: 600;
+  box-shadow: 0 1px 3px rgb(40 39 36 / 16%);
+  text-decoration: none;
 }
 
-.site-nav .site-nav-featured:hover {
-  background: var(--accent);
-  color: #fff;
-  text-decoration: none;
+.category-view-all:hover {
+  color: var(--accent);
 }
 
 main {
