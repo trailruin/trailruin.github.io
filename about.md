@@ -19,5 +19,10 @@ permalink: /about/
       <a class="button button-primary" href="{{ site.github_url }}" rel="me">访问 GitHub <span aria-hidden="true">↗</span></a>
       <a class="button button-secondary" href="{{ '/feed.xml' | relative_url }}">订阅 RSS <span aria-hidden="true">↗</span></a>
     </div>
+    <nav class="social-links" aria-label="社交账号">
+      <a href="{{ site.instagram_url }}" rel="me">Instagram <span aria-hidden="true">↗</span></a>
+      <a href="{{ site.x_url }}" rel="me">X / Twitter <span aria-hidden="true">↗</span></a>
+      <a href="{{ site.youtube_url }}" rel="me">YouTube <span aria-hidden="true">↗</span></a>
+    </nav>
   </div>
 </section>

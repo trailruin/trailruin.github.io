@@ -58,7 +58,7 @@ layout: default
   {% if posts.size > 0 %}
     <div class="post-list">
       {% for post in posts %}
-        <article class="post-card">
+        <article class="post-card{% if forloop.first %} is-featured{% endif %}">
           <div class="post-card-meta">
             <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
             {% for category in post.categories %}
