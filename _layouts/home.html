@@ -2,9 +2,22 @@
 layout: default
 ---
 <section class="intro">
-  <p class="eyebrow">PERSONAL BLOG</p>
-  <h1>{{ site.title | escape }}</h1>
-  <p class="intro-description">{{ site.description | escape }}</p>
+  <div class="intro-copy">
+    <p class="eyebrow">PERSONAL NOTES · {{ site.author | escape }}</p>
+    <h1>{{ site.tagline | escape }}<span class="intro-dot">.</span></h1>
+    <p class="intro-description">{{ site.bio | escape }}</p>
+    <div class="intro-actions">
+      <a class="button button-primary" href="#latest">开始阅读 <span aria-hidden="true">↓</span></a>
+      <a class="button button-secondary" href="{{ '/about/' | relative_url }}">认识我 <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <aside class="intro-card" aria-label="博客概览">
+    <img src="{{ '/assets/images/banner.jpeg' | relative_url }}" alt="trailruin 品牌横幅" width="220" height="260">
+    <div class="intro-card-caption">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>持续更新 · {{ site.posts.size }} 篇</span>
+    </div>
+  </aside>
 </section>
 
 {% assign sorted_categories = site.categories | sort %}
@@ -33,11 +46,11 @@ layout: default
   </section>
 {% endif %}
 
-<section aria-labelledby="posts-heading">
+<section id="latest" aria-labelledby="posts-heading">
   <div class="section-heading">
     <div>
       <p class="eyebrow">LATEST WRITING</p>
-      <h2 id="posts-heading" class="section-title">文章</h2>
+      <h2 id="posts-heading" class="section-title">最新文章</h2>
     </div>
     <p class="result-count">{{ site.posts.size }} 篇</p>
   </div>

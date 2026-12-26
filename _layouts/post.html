@@ -4,8 +4,19 @@ layout: default
 <article class="article">
   <header class="article-header">
     <a class="back-link" href="{{ '/' | relative_url }}">← 所有文章</a>
+    {% if page.categories.size > 0 %}
+      <div class="article-kicker">
+        {% for category in page.categories %}
+          <a href="{{ '/categories/' | relative_url }}#{{ category | slugify: 'pretty' }}">{{ category | escape }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
     <h1>{{ page.title | escape }}</h1>
-    <time class="post-date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+    <div class="article-meta">
+      <time class="post-date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y 年 %m 月 %d 日" }}</time>
+      <span aria-hidden="true">·</span>
+      <span>{{ content | number_of_words | divided_by: 300 | plus: 1 }} 分钟阅读</span>
+    </div>
     {% if page.tags.size > 0 %}
       <ul class="tag-list" aria-label="标签">
         {% for tag in page.tags %}
@@ -17,4 +28,22 @@ layout: default
   <div class="article-content">
     {{ content }}
   </div>
+  {% if page.previous or page.next %}
+    <nav class="article-pagination" aria-label="相邻文章">
+      {% if page.previous %}
+        <a class="article-pagination-link" href="{{ page.previous.url | relative_url }}" rel="prev">
+          <span>← 上一篇</span>
+          <strong>{{ page.previous.title | escape }}</strong>
+        </a>
+      {% else %}
+        <span></span>
+      {% endif %}
+      {% if page.next %}
+        <a class="article-pagination-link is-next" href="{{ page.next.url | relative_url }}" rel="next">
+          <span>下一篇 →</span>
+          <strong>{{ page.next.title | escape }}</strong>
+        </a>
+      {% endif %}
+    </nav>
+  {% endif %}
 </article>
